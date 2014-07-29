@@ -35,7 +35,7 @@ Enabling it in your `application.config.php`file.
         // ...
     );
 
-#### 2.1 Copying required files
+#### 2.2 Copying required files
 
 * Look at ..vendor\dudapiotr\zftable\src\ZfTable\Public folder. There are css, js and img folder. Most of them are optional, but if you install this module first time please copy all files to Your Public folder (zfproject/public/)
 
@@ -67,3 +67,40 @@ Enabling it in your `application.config.php`file.
 
 "//" for enabling and disabling funcionality like switching between Bootstrap 2 and 3
 
+### 2.3. Your-Project/config/autoload/global.php
+ZfTable needed set up database configuration, if You want to get data from it. (My configuration of global.php)
+
+```php
+<?php
+return array(
+    'db' => array(
+        'driver'         => 'Pdo',
+        'username'       => 'root',
+        'dsn'            => 'mysql:dbname=tabeleczka;host=localhost',
+        'driver_options' => array(
+            PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES \'UTF8\''
+        ),
+    ),
+    'service_manager' => array(
+        'factories' => array(
+            'Zend\Db\Adapter\Adapter' => 'Zend\Db\Adapter\AdapterServiceFactory',
+        ),
+    ),
+    'doctrine' => array(
+        'connection' => array(
+            'orm_default' => array(
+                'driverClass' => 'Doctrine\DBAL\Driver\PDOMySql\Driver',
+                'params' => array(
+                    'host'     => 'localhost',
+                    'port'     => '3306',
+                    'user'     => 'root',
+                    'password' => '',
+                    'dbname'   => 'tabeleczka',
+                )
+            )
+        )
+    ),
+);
+
+### 2.4. If You want (to see how it works  -  example tables), In ZfTable/data/customer.sql there are sample data.
+ 
