@@ -103,9 +103,10 @@ return array(
 );
 ```
 
-### 2.4. If You want (to see how it works  -  example tables), In ZfTable/data/customer.sql there are sample data.
+### 2.4. If You want to see how it works - example tables, in ZfTable/data/customer.sql there are sample data.
  
 ### 2.5 Run sample table (http://your-project/table/base). You should see full working table.
+
 Controller  is located in ZfTable/src/ZfTable/Controller/TableController
 
 ```php
@@ -140,4 +141,7 @@ View is located in ZfTable/view/zf-table/table/base.phtml
 ```
 Table class is located in ZfTable/src/ZfTable/Example/TableExample/Base.php
 
+### 3. Configuration
+Basic configuration : http://dudapiotr.eu/table/changes
 
+ToDo
