@@ -101,6 +101,43 @@ return array(
         )
     ),
 );
+```
 
 ### 2.4. If You want (to see how it works  -  example tables), In ZfTable/data/customer.sql there are sample data.
  
+### 2.5 Run sample table (http://your-project/table/base). You should see full working table.
+Controller  is located in ZfTable/src/ZfTable/Controller/TableController
+
+```php
+/**
+ * ********* Base *******************
+ * ***********************************
+ */
+public function baseAction()
+{
+}
+public function ajaxBaseAction()
+{
+    $table = new TableExample\Base();
+    $table->setAdapter($this->getDbAdapter())
+            ->setSource($this->getSource())
+            ->setParamAdapter($this->getRequest()->getPost())
+    ;
+    return $this->htmlResponse($table->render());
+}
+```
+
+View is located in ZfTable/view/zf-table/table/base.phtml
+
+```html
+<div id="tableContainer"></div>
+*
+*
+*
+<script>
+    $("#tableContainer").zfTable('/table/ajax-base');
+</script>
+```
+Table class is located in ZfTable/src/ZfTable/Example/TableExample/Base.php
+
+
