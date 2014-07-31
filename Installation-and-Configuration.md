@@ -109,6 +109,8 @@ return array(
 
 Controller  is located in ZfTable/src/ZfTable/Controller/TableController
 
+
+
 ```php
 /**
  * ********* Base *******************
@@ -141,6 +143,17 @@ View is located in ZfTable/view/zf-table/table/base.phtml
 ```
 Table class is located in ZfTable/src/ZfTable/Example/TableExample/Base.php
 
+### 2.6. Any problems ?
+
+1. By default is called url like below, so you have to set Your project correctly. Look at that:
+
+http://framework.zend.com/manual/2.3/en/user-guide/skeleton-application.html#using-the-apache-web-server
+
+```javascript
+<script>
+    $("#tableContainer").zfTable('/table/ajax-base');
+</script>
+```
 ### 3. Configuration
 Basic configuration : http://dudapiotr.eu/table/changes
 
