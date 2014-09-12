@@ -18,7 +18,18 @@ Add this project in your composer.json:
     }
 }
 ```
-
+Optional if You want to use Doctrine or AssetManager functionality add below code
+```json
+{
+    ...
+    "require": {
+        "zendframework/zendframework": "2.3.*",
+        "dudapiotr/zftable": "dev-master",
+        "doctrine/doctrine-orm-module": "0.*",
+        "rwoverdijk/assetmanager" : "dev-master"
+    }
+}
+```
 
 ### 2. Post installation
 
