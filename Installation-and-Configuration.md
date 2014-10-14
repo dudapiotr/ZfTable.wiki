@@ -35,16 +35,19 @@ Optional if You want to use Doctrine or AssetManager functionality add below cod
 
 #### 2.1 Enabling module
 
-Enabling it in your `application.config.php`file.
+Enabling it in your `application.config.php` file.
 
-    <?php
+```php
+<?php
     return array(
         'modules' => array(
             // ...
-           'ZfTable',
+            'ZfTable',
         ),
         // ...
     );
+// ...
+```
 
 #### 2.2 Copying required files
 
@@ -52,30 +55,34 @@ Enabling it in your `application.config.php`file.
 
 * Add all required scripts (css nad js ) to Your layout - My configuration looks like that:
 
+```php
 <!-- CSS SCRIPTS -->
-        <?php echo $this->headLink(array('rel' => 'shortcut icon', 'type' => 'image/vnd.microsoft.icon', 'href' => $this->basePath() . '/img/favicon.ico'))
-                        
-                //->prependStylesheet($this->basePath() . '/css/bootstrap-2.2.2/DT_bootstrap.css')
-                //->prependStylesheet($this->basePath() . '/css/bootstrap-2.2.2/bootstrap-responsive.min.css')
-                //->prependStylesheet($this->basePath() . '/css/bootstrap-2.2.2/bootstrap.min.css')
-                
-                ->prependStylesheet($this->basePath() . '/css/bootstrap-3.0.0/bootstrap.min.css')
-                ->prependStylesheet($this->basePath() . '/css/style.css')
-                ->prependStylesheet($this->basePath() . '/css/zf-table/zf-table.css')
-                
-                
-       ?>
+<?php
+echo $this->headLink(array(
+                        'rel' => 'shortcut icon', 
+                        'type' => 'image/vnd.microsoft.icon', 
+                        'href' => $this->basePath() . '/img/favicon.ico'
+                    ))
 
-        <!-- JS SCRIPTS -->
-        <?php echo $this->headScript()
-                                      ->appendFile($this->basePath() . '/js/jquery.min.js') 
-                                      ->appendFile($this->basePath() . '/js/jquery.dataTables.min.js')    
-                                      ->appendFile($this->basePath() . '/js/zf-table.js')  
-                                      ->appendFile($this->basePath() . '/js/DT_bootstrap_3.js')  
-                                      //->appendFile($this->basePath() . '/js/DT_bootstrap_2.js')  
-                
-        ?>
+                    ->prependStylesheet($this->basePath() . '/css/bootstrap-3.0.0/bootstrap.min.css')
+                    ->prependStylesheet($this->basePath() . '/css/style.css')
+                    ->prependStylesheet($this->basePath() . '/css/zf-table/zf-table.css')        
 
+                    //->prependStylesheet($this->basePath() . '/css/bootstrap-2.2.2/DT_bootstrap.css')
+                    //->prependStylesheet($this->basePath() . '/css/bootstrap-2.2.2/bootstrap-responsive.min.css')
+                    //->prependStylesheet($this->basePath() . '/css/bootstrap-2.2.2/bootstrap.min.css')             
+?>
+
+<!-- JS SCRIPTS -->
+<?php 
+echo $this->headScript()->appendFile($this->basePath() . '/js/jquery.min.js') 
+                        ->appendFile($this->basePath() . '/js/jquery.dataTables.min.js')    
+                        ->appendFile($this->basePath() . '/js/zf-table.js')  
+                        ->appendFile($this->basePath() . '/js/DT_bootstrap_3.js')  
+                        //->appendFile($this->basePath() . '/js/DT_bootstrap_2.js')  
+                
+?>
+```
 "//" for enabling and disabling funcionality like switching between Bootstrap 2 and 3
 
 ### 2.3. Your-Project/config/autoload/global.php
