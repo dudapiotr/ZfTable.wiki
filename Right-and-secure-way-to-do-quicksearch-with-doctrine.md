@@ -1,4 +1,4 @@
-Little example how to do quicksearch
+Little example how to do quicksearch  with doctrine
 ```php
 protected function initFilters($query)
     {
